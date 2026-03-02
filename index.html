@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stamboom Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="brandText">
+        <div class="brandTitle">Stamboom Generator</div>
+        <div class="brandSub">Vul namen in en genereer een nette stamboom</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h1 class="h1">Gegevens invoeren</h1>
+
+      <form id="familyForm" class="form" autocomplete="off">
+        <!-- Jij -->
+        <div class="section">
+          <div class="sectionTitle">Jij</div>
+          <label class="field">
+            <span>Naam</span>
+            <input name="me" type="text" placeholder="Naam" required>
+          </label>
+        </div>
+
+        <!-- Ouders -->
+        <div class="section">
+          <div class="sectionTitle">Ouders</div>
+          <div class="grid2">
+            <label class="field">
+              <span>Vader</span>
+              <input name="father" type="text" placeholder="Naam vader">
+            </label>
+            <label class="field">
+              <span>Moeder</span>
+              <input name="mother" type="text" placeholder="Naam moeder">
+            </label>
+          </div>
+        </div>
+
+        <!-- Grootouders -->
+        <div class="section">
+          <div class="sectionTitle">Grootouders</div>
+          <div class="grid2">
+            <label class="field">
+              <span>Vader van vader</span>
+              <input name="ff" type="text" placeholder="Naam">
+            </label>
+            <label class="field">
+              <span>Moeder van vader</span>
+              <input name="fm" type="text" placeholder="Naam">
+            </label>
+            <label class="field">
+              <span>Vader van moeder</span>
+              <input name="mf" type="text" placeholder="Naam">
+            </label>
+            <label class="field">
+              <span>Moeder van moeder</span>
+              <input name="mm" type="text" placeholder="Naam">
+            </label>
+          </div>
+        </div>
+
+        <!-- Overgrootouders -->
+        <div class="section">
+          <div class="sectionTitle">Overgrootouders</div>
+
+          <div class="split2">
+            <div class="sideCard">
+              <div class="sideTitle">Vaderskant</div>
+
+              <div class="subCard">
+                <div class="subTitle">Ouders van opa (vaderskant)</div>
+                <div class="grid2">
+                  <label class="field">
+                    <span>Overgrootvader</span>
+                    <input name="fff" type="text" placeholder="Naam">
+                  </label>
+                  <label class="field">
+                    <span>Overgrootmoeder</span>
+                    <input name="ffm" type="text" placeholder="Naam">
+                  </label>
+                </div>
+              </div>
+
+              <div class="subCard">
+                <div class="subTitle">Ouders van oma (vaderskant)</div>
+                <div class="grid2">
+                  <label class="field">
+                    <span>Overgrootvader</span>
+                    <input name="fmf" type="text" placeholder="Naam">
+                  </label>
+                  <label class="field">
+                    <span>Overgrootmoeder</span>
+                    <input name="fmm" type="text" placeholder="Naam">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="sideCard">
+              <div class="sideTitle">Moederskant</div>
+
+              <div class="subCard">
+                <div class="subTitle">Ouders van opa (moederskant)</div>
+                <div class="grid2">
+                  <label class="field">
+                    <span>Overgrootvader</span>
+                    <input name="mff" type="text" placeholder="Naam">
+                  </label>
+                  <label class="field">
+                    <span>Overgrootmoeder</span>
+                    <input name="mfm" type="text" placeholder="Naam">
+                  </label>
+                </div>
+              </div>
+
+              <div class="subCard">
+                <div class="subTitle">Ouders van oma (moederskant)</div>
+                <div class="grid2">
+                  <label class="field">
+                    <span>Overgrootvader</span>
+                    <input name="mmf" type="text" placeholder="Naam">
+                  </label>
+                  <label class="field">
+                    <span>Overgrootmoeder</span>
+                    <input name="mmm" type="text" placeholder="Naam">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btnPrimary" type="submit">
+            <span>Maak stamboom</span><span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="btnGhost" type="button" id="clearBtn">Wissen</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Loader overlay -->
+  <div id="overlay" class="overlay hidden" aria-live="polite" aria-label="Bezig met genereren">
+    <div class="overlayCard">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="overlayText">
+        <div class="overlayTitle">Stamboom genereren…</div>
+        <div class="overlaySub">Even geduld</div>
+      </div>
+      <div class="progress">
+        <div class="progressFill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
